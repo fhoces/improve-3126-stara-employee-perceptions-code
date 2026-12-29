@@ -1,0 +1,11 @@
+id	choice	default	other	place in the paper	switch in code/settings.py
+C1	controls in Step 1	six: gender, education, tenure, hours, ethnicity, job insecurity	five, without ethnicity	Table 3 (p. 248) shows six; Analysis (p. 246) names five	CONTROLS
+C2	reverse-coded items	commitment items 3, 4 and 5 of the source scale	none	not stated; sample item on p. 245 is negatively worded; source scale Meyer, Allen and Smith (1993)	REVERSE_ITEMS
+C3	model each Table 3 row comes from	model of the step where the block enters	every row from the Step 4 model	not stated; Table 3 layout with R2 change per step (p. 248)	COEF_FROM
+C4	standardized coefficient	b x sd(x)/sd(y), also for dummies and the product term	unstandardized b	note to Table 3 (p. 248): standardized coefficients	COEF_KIND
+C5	blanks inside a scale	mean of the answered items	complete items only	not stated (p. 245-246)	SCALE_RULE
+C6	blanks across the model	listwise over all Step 4 variables, one sample for all steps	none	not stated; N = 120 printed only under Table 2 (p. 247)	fixed in code/stara.py hierarchical()
+C7	education outside codes 1-4	set blank	kept as code 5	shares on p. 245 sum to 92.5 percent; codes on p. 246	EDUCATION_CODES
+C8	item range of depression	1 to 5	-	not stated (p. 245)	ITEM_RANGE
+C9	interaction	product of z-scored STARA and z-scored age	-	p. 247, Aiken and West centring	fixed in code/stara.py hierarchical()
+C10	scale score	mean of items (1-5 metric)	sum	Table 2 (p. 247) gives means on the item metric	fixed in code/stara.py build_scales()

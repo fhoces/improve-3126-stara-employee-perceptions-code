@@ -1,0 +1,91 @@
+Frozen note, study 3126 (Brougham and Haar, "Smart Technology, Artificial Intelligence, Robotics, and Algorithms (STARA):
+Employees' perceptions of our future workplace", Journal of Management & Organization 24(2), 2018, doi 10.1017/jmo.2016.55)
+Clock (from `date`): Tue Dec 29 03:43:47 PST 2026
+
+ROUTE
+Route 3: the survey answers of the 120 employees are not published. Code of ours, written from the paper (Method,
+pp. 245-247; Results and Tables 1 to 3, pp. 246-248), from item answers to the coefficients of Table 3, tested on
+made-up answer files only. Level sought: 4, mark "our code, never run on the authors' data".
+Route 2 was looked at and does not reach the main number: Table 2 prints means, SDs and correlations for N = 120, but
+not for gender or ethnicity, which Table 3 holds among the controls. A beta from Table 2 alone leaves two controls out.
+
+MAIN NUMBER (target, never used in code/)
+Table 3, p. 248, row "Step 2: predictor, STARA": organisational commitment -0.21 (p < .05), depression 0.25 (p < .05).
+Standardized regression coefficients (note to Table 3). Side numbers of the same row: career satisfaction -0.37,
+turnover intentions 0.30, cynicism 0.34; R2 change of Step 2: 0.04, 0.13, 0.09, 0.06, 0.12.
+There is no match test here: the data are private. Match rule, in full, for any future run on the authors' data:
+within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also
+pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together.
+(-0.21 and 0.25 have two digits, so the rounding condition applies.)
+
+INPUTS
+Real: the authors' survey file (120 respondents; online and paper copies, "identical", p. 245). Private. Not held.
+Made-up: files written by our generator (code/make_fake.py), shaped as the paper describes: 120 rows, item columns
+on 1-5 scales, two copies (online and paper) to be stacked, blanks. No printed target is in the generator.
+Item names only (stara_1..4, commit_1..6, carsat_1..5, turnover_1..4, depress_1..3, cynic_1..5, jobinsec_1..3);
+the wording of the items is the authors' text and appears nowhere in code.
+
+THE CHAIN (as the paper states it)
+1. Stack the online and paper copies (p. 245).
+2. Reverse-code negatively worded items where the source scale does (only the commitment sample item, p. 245, shows
+   one; see choice C2).
+3. Scale scores: mean of the items (Table 2 reports means on the 1-5 item metric, e.g. STARA 1.7).
+4. Reliability: Cronbach's alpha of each scale (p. 245-246). STARA only: principal components of the 4 items,
+   first eigenvalue, share of variance, loadings, corrected item-total correlations (Table 1).
+5. Hierarchical OLS, five outcomes (p. 246): Step 1 controls; Step 2 STARA; Step 3 age; Step 4 STARA x age, with
+   STARA and age z-scored before the product (Aiken and West, p. 247).
+6. Standardized coefficients (note to Table 3), R2 change per step with its F test, total and adjusted R2, F of the
+   last model, two-tailed p values.
+
+CHOICES THE PAPER LEAVES OPEN (each a named switch in code/settings.py)
+C1 controls: Table 3 (p. 248) lists six (gender, education, tenure, hours, ethnicity, job insecurity); the Analysis
+   paragraph (p. 246) lists five, without ethnicity. Chosen: the six of Table 3, because Table 3 shows the
+   coefficients that were estimated. Other: the five of p. 246.
+C2 reverse-coded items: the paper names none. The commitment scale (Meyer, Allen and Smith 1993, 6 items) has three
+   negatively worded items in its published form; the paper's sample item is one of them. Chosen: commit_3, commit_4,
+   commit_5 reversed (6 - x), item order as in the source scale. Others: none. Other scales: none reversed.
+C3 which coefficient Table 3 shows for each block: chosen: the coefficient in the model of the step where the
+   variable enters (Step 1 controls from the Step 1 model, STARA from the Step 2 model, and so on), the usual layout
+   of a table with an R2 change under each block. Other: every coefficient from the full Step 4 model.
+C4 standardized coefficient: chosen: SPSS "Beta", b x sd(x) / sd(y) on the estimation sample, also for dummies and
+   for the product term (the product of the two z-scores, with its own sd). Same as OLS on z-scored variables except
+   for the product term.
+C5 blanks inside a scale: chosen: mean of the items answered, at least one (SPSS MEAN()). Other: complete items only.
+C6 blanks across the model: chosen: listwise deletion over all variables of the Step 4 model, the same sample for
+   every step (needed for R2 change). Other: none.
+C7 education: 1-4 treated as a number (Table 2 gives it a mean, 2.1). The four printed shares sum to 92.5%, so about
+   9 respondents are outside the four codes; chosen: blank (they leave the regression sample under C6). Other:
+   "other" kept as a fifth code 5 (diagnostic only).
+C8 depression item range: the paper does not state it; code accepts 1-5 like the other scales.
+
+CHECKS ON MADE-UP FILES (test/)
+T1 our Beta equals an independent computation (statsmodels OLS on z-scored data) to 1e-10, every outcome and step.
+T2 recovery: on a large made-up file (50,000 rows, low item noise) with known planted standardized effects, the
+   Step 2 STARA coefficient comes back within 0.03 of the planted value for every outcome.
+T3 the regression N equals the rows left after stacking and listwise deletion, counted independently.
+T4 alpha and the first eigenvalue equal independent computations (formula by hand vs numpy covariance).
+Planted errors that must make a test fail:
+P1 reverse coding switched off for commitment (T2 must fail for commitment).
+P2 a wrong filter: only the online copy read (T3 against the stacked count must fail).
+P3 a wrong step: STARA taken from the Step 4 model instead of Step 2 (T1 against the Step 2 model must fail).
+P4 unstandardized b reported instead of Beta (T1 must fail).
+
+DIAGNOSTIC ON PRINTED VALUES (test/, stated before running; not a match test)
+Table 2 correlations (N = 120) typed into test/table2_as_printed.tsv for education, tenure, hours, job insecurity,
+commitment, depression and STARA. Beta of STARA with those four controls only (gender and ethnicity not printed),
+computed as R_xx^-1 r_xy. Printed for comparison with Table 3 Step 2; any gap may come from the two missing controls.
+
+WHAT I HAD SEEN BEFORE THIS NOTE
+Tables 1 to 3 and the text of pp. 245-249 (all printed numbers). No result of ours exists yet.
+
+Added Tue Dec 29 03:45:51 PST 2026, before any test was run (forgotten detail of T2): the planted effects of the generator are
+coefficients of the full Step 4 model. T2 therefore has two parts: (a) the Step 4 model coefficients of every
+variable against the planted full-model values, within 0.03; (b) the Step 2 STARA coefficient against the Step 2
+coefficient computed by OLS on the generator's own latent values (no item noise), within 0.03. Both on the
+50,000-row continuous made-up file. P1 must make (a) or (b) fail for commitment.
+
+Added Tue Dec 29 03:46:35 PST 2026: the first run of the tests failed T2a for turnover (largest gap 0.0347 against 0.03; every other base
+check passed). Cause: in continuous mode the generator clipped items at 1 and 5 around centres as low as 1.6
+(STARA 1.9: about one value in eight clipped), which bends the planted linear relation. Fix in the generator only:
+continuous mode now uses centre 3 and slope 0.5 for every scale (clipping almost never happens). Tolerance stays 0.03.
+The 120-row file keeps its centres. The first failing output is kept as out/checks-first-run.txt.

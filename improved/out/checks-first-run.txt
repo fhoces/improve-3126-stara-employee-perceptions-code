@@ -1,0 +1,41 @@
+result	check	ours	against
+PASS	base T3 rows stacked	120	120
+PASS	base T3 N commit	109	109
+PASS	base T1 coefficients commit (largest gap)	2.16e-15	1e-10
+PASS	base T1 R2 change step 2 commit	5.55e-16	1e-10
+PASS	base T3 N carsat	109	109
+PASS	base T1 coefficients carsat (largest gap)	1.83e-15	1e-10
+PASS	base T1 R2 change step 2 carsat	5.55e-16	1e-10
+PASS	base T3 N turnover	109	109
+PASS	base T1 coefficients turnover (largest gap)	2.11e-15	1e-10
+PASS	base T1 R2 change step 2 turnover	3.33e-16	1e-10
+PASS	base T3 N depress	106	106
+PASS	base T1 coefficients depress (largest gap)	8.60e-16	1e-10
+PASS	base T1 R2 change step 2 depress	5.55e-16	1e-10
+PASS	base T3 N cynic	109	109
+PASS	base T1 coefficients cynic (largest gap)	9.37e-16	1e-10
+PASS	base T1 R2 change step 2 cynic	3.33e-16	1e-10
+PASS	base T4 alpha STARA	0.795557	0.795557
+PASS	base T4 first eigenvalue	2.483025	2.483025
+PASS	base T2a full model commit (largest gap)	0.0282	0.03
+PASS	base T2b step 2 STARA commit	-0.4072	-0.4049
+PASS	base T2a full model carsat (largest gap)	0.0271	0.03
+PASS	base T2b step 2 STARA carsat	-0.2942	-0.2927
+FAIL	base T2a full model turnover (largest gap)	0.0347	0.03
+PASS	base T2b step 2 STARA turnover	0.3587	0.3537
+PASS	base T2a full model depress (largest gap)	0.0265	0.03
+PASS	base T2b step 2 STARA depress	0.2765	0.2889
+PASS	base T2a full model cynic (largest gap)	0.0139	0.03
+PASS	base T2b step 2 STARA cynic	0.4416	0.4512
+PASS	planted P1 no reverse coding caught	5 checks failed	at least 1
+	  first failures: ['P1 T1 coefficients commit (largest gap)', 'P1 T1 R2 change step 2 commit', 'P1 T2a full model commit (largest gap)']
+PASS	planted P2 only the online copy caught	18 checks failed	at least 1
+	  first failures: ['P2 T3 rows stacked', 'P2 T3 N commit', 'P2 T1 coefficients commit (largest gap)']
+PASS	planted P3 STARA from the Step 4 model caught	6 checks failed	at least 1
+	  first failures: ['P3 T1 coefficients commit (largest gap)', 'P3 T1 coefficients carsat (largest gap)', 'P3 T1 coefficients turnover (largest gap)']
+PASS	planted P4 unstandardized b caught	10 checks failed	at least 1
+	  first failures: ['P4 T1 coefficients commit (largest gap)', 'P4 T1 coefficients carsat (largest gap)', 'P4 T1 coefficients turnover (largest gap)']
+DIAGNOSTIC	Table 2 as printed, Beta of STARA on commit, controls education, tenure, hours, job insecurity only	-0.255
+DIAGNOSTIC	Table 2 as printed, Beta of STARA on depress, controls education, tenure, hours, job insecurity only	0.240
+
+ALL BASE CHECKS FAIL; PLANTED ERRORS ALL CAUGHT

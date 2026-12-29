@@ -1,0 +1,8 @@
+file	public address	date	sha256
+fake120/survey_online.csv	made up by code/make_fake.py (not data; --n 120 --seed 1)	2026-12-29	ef053bced258b8129b286a5e44c7dd409929f312e42583f086d4532cc4156810
+fake120/survey_paper.csv	made up by code/make_fake.py (not data; --n 120 --seed 1)	2026-12-29	447fb1a6e8676987a0d66e78430668bd6f75a436c4c25b3b575179ecfc871417
+fake120/truth.json	made up by code/make_fake.py (not data; --n 120 --seed 1)	2026-12-29	73cb66433547cc9f22a93baeb8a267c434770292dd6caae72c0b01874f295c02
+fake50000/survey_online.csv	made up by code/make_fake.py (not data; --n 50000 --seed 2 --continuous)	2026-12-29	5d6831108bc4376c104f360f1202ec373cdc891ead9c4b4563fdb445cb8308c4
+fake50000/survey_paper.csv	made up by code/make_fake.py (not data; --n 50000 --seed 2 --continuous)	2026-12-29	cd26aa2280063250806760b64184860cfdda58b36379da69b20f1590135ff247
+fake50000/truth.json	made up by code/make_fake.py (not data; --n 50000 --seed 2 --continuous)	2026-12-29	86fa46f6135cc7c1473ab87ab5de7323bbb5680f6b1a665b79c0ac53c498f392
+authors' survey file (120 respondents)	not published; private to the authors	2026-12-29	-

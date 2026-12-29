@@ -1,0 +1,7 @@
+rows used 106
+first eigenvalue 2.483
+share of variance 0.621
+eigenvalues above 1: 1
+loadings [0.761, 0.795, 0.809, 0.785]
+corrected item-total correlations [0.574, 0.616, 0.635, 0.603]
+alpha 0.796
