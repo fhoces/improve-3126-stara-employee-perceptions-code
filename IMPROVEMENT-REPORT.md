@@ -5,8 +5,8 @@
 | Study | Smart Technology, Artificial Intelligence, Robotics, and Algorithms (STARA): Employees' perceptions of our future workplace |
 | Authors | David Brougham and Jarrod Haar, 2018 (online 2017) |
 | Version used | Journal of Management & Organization 24(2), 239-257, https://doi.org/10.1017/jmo.2016.55 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code of the census project written from the paper, tested on made-up answer files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code of the census project written from the paper, tested on made-up answer files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 4.02 dollars at API list prices: 1.85 for the searches, the code and its checks and 2.17 for the second check and this repository |
